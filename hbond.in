@@ -1,0 +1,23 @@
+# Hydrogen bond analysis with cpptraj 
+# Load topology and trajectory
+trajin ../md18.crd 0 100000 10
+#trajin ../../md3/md3.crd
+#trajin ../../md4/md3.crd
+
+#hbond of protein and ligand
+#hbond angle 120.000 dist 3.500 donormask :1-188&!@H=&!@C= acceptormask :1-188&!@H=&!@C= out nhb.dat avgout ab.dat
+#hbond angle 120.000 dist 3.500 donormask :189-376&!@H=&!@C= acceptormask :187-376&!@H=&!@C= out nhb.dat avgout ab.dat
+hbond angle 120.000 dist 3.500 donormask :1-188&!@H=&!@C= acceptormask :189-376&!@H=&!@C= out nhb.dat avgout tubian-avghb3.dat
+hbond angle 120.000 dist 3.500 donormask :189-376&!@H=&!@C= acceptormask :1-188&!@H=&!@C= out nhb.dat avgout tubian-avghb3.dat
+#hbond angle 120.000 dist 3.500 donormask :1-376&!@H=&!@C= acceptormask :1210-1211&!@H=&!@C= out nhb.dat avgout ligab.dat
+#hbond angle 120.000 dist 3.500 donormask :1210-1211&!@H=&!@C= acceptormask :1-376&!@H=&!@C= out nhb.dat avgout ligab.dat
+#hbond angle 120.000 dist 3.500 donormask :195-791&!@H=&!@C= acceptormask :1-194&!@H=&!@C= out nhb.dat avgout avghb3.dat
+
+#hbond of protein and bridging water
+#hbond angle 120.000 dist 3.500 donormask :1-388 acceptormask :392-393 out nhb.dat avgout avghb.dat
+#hbond angle 120.000 dist 3.500 donormask :392-393 acceptormask :1-388 out nhb.dat avgout avghb.dat
+
+#hbond of ligand and bridging water
+#hbond angle 120.000 dist 3.500 donormask :389 acceptormask :392-393 out nhb.dat avgout avghb.dat
+#hbond angle 120.000 dist 3.500 donormask :392-393 acceptormask :389 out nhb.dat avgout avghb.dat
+
